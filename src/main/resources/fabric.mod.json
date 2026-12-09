@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "spawnier",
+	"version": "${version}",
+	"name": "Spawnier Spawn Eggs",
+	"description": "Lets players throw spawn eggs and obtain them in Survival mode.",
+	"authors": [
+		"CookieDookie"
+	],
+	"license": "All Rights Reserved",
+	"icon": "assets/spawnier/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"cookiedookie.spawnier.Spawnier"
+		],
+		"client": [
+			"cookiedookie.spawnier.SpawnierClient"
+		]
+	},
+	"mixins": [
+		"spawnier.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "X": "minecraft:echo_shard",
+    "O": "#spawnier:eggshells"
+  },
+  "pattern": [
+    "XOX",
+    "O O",
+    "XOX"
+  ],
+  "result": {
+    "id": "spawnier:mourning_shell"
+  }
+}

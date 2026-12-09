@@ -1,0 +1,8 @@
+{
+  "entity.spawnier.spawn_egg": "Thrown Spawn Egg",
+  "item.spawnier.blue_eggshell": "Blue Eggshell",
+  "item.spawnier.brown_eggshell": "Brown Eggshell",
+  "item.spawnier.eggshell": "Eggshell",
+  "item.spawnier.mourning_shell": "Mourning Shell",
+  "subtitles.spawnier.item.mourning_shell.absorb": "Mourning Shell absorbs"
+}

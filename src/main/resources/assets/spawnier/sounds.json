@@ -1,0 +1,8 @@
+{
+  "item.mourning_shell.absorb": {
+    "sounds": [
+      "spawnier:mourning_shell/absorb"
+    ],
+    "subtitle": "subtitles.spawnier.item.mourning_shell.absorb"
+  }
+}
