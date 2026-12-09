@@ -7,6 +7,10 @@
 	"authors": [
 		"CookieDookie"
 	],
+	"contact": {
+		"issues": "https://github.com/CookieDookie/SpawnierSpawnEggs/issues",
+		"sources": "https://github.com/CookieDookie/SpawnierSpawnEggs"
+	},
 	"license": "All Rights Reserved",
 	"icon": "assets/spawnier/icon.png",
 	"environment": "*",
