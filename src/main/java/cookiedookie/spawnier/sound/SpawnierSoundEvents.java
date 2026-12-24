@@ -1,18 +1,14 @@
 package cookiedookie.spawnier.sound;
 
 import cookiedookie.spawnier.Spawnier;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class SpawnierSoundEvents {
-    public static final SoundEvent MOURNING_SHELL_ABSORB = register("item.mourning_shell.absorb");
-
-    private static SoundEvent register(final String id) {
-        Identifier identifier = Spawnier.id(id);
-        return Registry.register(BuiltInRegistries.SOUND_EVENT, identifier, SoundEvent.createVariableRangeEvent(identifier));
-    }
-
-    public static void initialize() {}
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
+            DeferredRegister.create(Registries.SOUND_EVENT, Spawnier.MOD_ID);
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOURNING_SHELL_ABSORB =
+            SOUND_EVENTS.register("item.mourning_shell.absorb", SoundEvent::createVariableRangeEvent);
 }

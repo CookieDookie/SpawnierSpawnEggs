@@ -6,7 +6,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -21,11 +24,11 @@ public class ThrownSpawnEgg extends ThrowableItemProjectile {
     }
 
     public ThrownSpawnEgg(Level level, LivingEntity mob, ItemStack itemStack) {
-        super(SpawnierEntityTypes.SPAWN_EGG, mob, level, itemStack);
+        super(SpawnierEntityTypes.SPAWN_EGG.get(), mob, level, itemStack);
     }
 
     public ThrownSpawnEgg(Level level, double x, double y, double z, ItemStack itemStack) {
-        super(SpawnierEntityTypes.SPAWN_EGG, x, y, z, level, itemStack);
+        super(SpawnierEntityTypes.SPAWN_EGG.get(), x, y, z, level, itemStack);
     }
 
     @Override

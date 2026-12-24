@@ -1,0 +1,28 @@
+license="${mod_license}"
+issueTrackerURL="https://github.com/CookieDookie/SpawnierSpawnEggs/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="CookieDookie"
+description='''Lets players throw spawn eggs and obtain them in Survival mode.'''
+iconFile="assets/spawnier/icon.png"
+iconBlur=false
+
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

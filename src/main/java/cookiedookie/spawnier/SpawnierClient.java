@@ -1,17 +1,23 @@
 package cookiedookie.spawnier;
 
 import cookiedookie.spawnier.entity.SpawnierEntityTypes;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import cookiedookie.spawnier.entity.ThrownSpawnEgg;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-@Environment(EnvType.CLIENT)
-public class SpawnierClient implements ClientModInitializer {
-    @Override
-    public void onInitializeClient() {
-        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, SpawnierEntityTypes.SPAWN_EGG, ThrownItemRenderer::new);
+@Mod(value = Spawnier.MOD_ID, dist = Dist.CLIENT)
+public class SpawnierClient {
+    public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(Spawnier.MOD_ID);
+    public static final DeferredHolder<EntityRendererProvider<?>, EntityRendererProvider<ThrownSpawnEgg>> SPAWN_EGG =
+            ENTITY_RENDERERS.registerRenderer(SpawnierEntityTypes.SPAWN_EGG, ThrownItemRenderer::new);
+
+    public SpawnierClient(IEventBus modEventBus) {
+        ENTITY_RENDERERS.register(modEventBus);
     }
 }

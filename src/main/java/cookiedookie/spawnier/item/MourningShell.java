@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableSet;
 import cookiedookie.spawnier.Spawnier;
 import cookiedookie.spawnier.component.SpawnierDataComponents;
 import cookiedookie.spawnier.sound.SpawnierSoundEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,7 +16,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,24 +36,7 @@ public class MourningShell {
             "last_hurt_by_mob", "ticks_since_last_hurt_by_mob"
     );
 
-    public static void initialize() {
-        ServerLivingEntityEvents.ALLOW_DEATH.register((target, damageSource, _) -> {
-            if (target instanceof EnderDragon || !(damageSource.getEntity() instanceof LivingEntity attacker)) return true;
-
-            InteractionHand handWithShell = null;
-            for (InteractionHand hand : InteractionHand.values()) {
-                if (attacker.getItemInHand(hand).is(SpawnierItems.MOURNING_SHELL)) {
-                    handWithShell = hand;
-                    break;
-                }
-            }
-            if (handWithShell == null) return true;
-
-            return !absorbEntityOnDeath(target, attacker, handWithShell);
-        });
-    }
-
-    private static boolean absorbEntityOnDeath(LivingEntity target, LivingEntity attacker, InteractionHand hand) {
+    protected static boolean absorbEntityOnDeath(LivingEntity target, LivingEntity attacker, InteractionHand hand) {
         ItemStack spawnEgg = getEntityAsSpawnEgg(target);
         if (spawnEgg == null) return false;
 

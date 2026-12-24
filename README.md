@@ -16,13 +16,10 @@ Other mods have allowed players to obtain spawn eggs through methods such as cra
 
 ### Mourning Shell
 
-This item acts like an empty spawn egg that absorbs the soul of a dying mob and preserves it inside its shell. Hold the item in either hand and defeat a mob to absorb its soul. Using the item prevents the player from actually killing the mob and instead transfers its soul into the shell.
-
 The Mourning Shell can be crafted using four Echo Shards and four Eggshells (a new material obtained by breaking eggs on the ground).
 
 ![Recipe for Mourning Shell](.github/images/mourning_shell.png)
 
-The mob's data is also preserved when absorbed by the shell, making these spawn eggs non-stackable with one another, as each contains a distinct mob. This can be easily worked around by storing them in bundles.
+This item acts like an empty spawn egg that absorbs the soul of a dying mob and preserves it inside its shell. Hold the item in either hand and defeat a mob to absorb its soul. Using the item prevents the player from actually killing the mob and instead transfers its soul into the shell.
 
-\
-*Note: This mod currently supports Fabric only. NeoForge support is planned in the future though!*
+The mob's data is also preserved when absorbed by the shell, making these spawn eggs non-stackable with one another, as each contains a distinct mob. This can be easily worked around by storing them in bundles.
